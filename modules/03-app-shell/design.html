@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 03: App shell</title>
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<style>
+  .placeholder { border: 2px dashed var(--gray-200); border-radius: var(--radius-lg); min-height: 360px; display: grid; place-items: center; color: var(--text-muted); }
+  .overlay.demo { position: fixed; }
+  .toast-stack { position: fixed; right: var(--sp-6); bottom: var(--sp-6); display: grid; gap: var(--sp-2); }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">TA</span> Interview Tracker</div>
+    <nav class="nav" aria-label="Main">
+      <a href="#/security" class="active" aria-current="page">Security Dashboard</a>
+      <a href="#/ta">TA Dashboard</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="clock">Current time<strong>10:42 AM</strong></div>
+      <button class="btn btn-ghost-light">Reset demo data</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Security Dashboard</h1>
+        <div class="sub">Tuesday, 15 December 2026</div>
+      </div>
+      <button class="btn btn-secondary menu-btn">☰ Menu</button>
+    </header>
+    <section class="content">
+      <div class="placeholder">Page content: module 04 (Security) or module 06 (TA)</div>
+    </section>
+  </main>
+</div>
+
+<!-- Reset confirm modal (shown open for review) -->
+<div class="overlay demo">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-head"><h3 id="reset-title">Reset demo data?</h3></div>
+    <div class="modal-body"><p style="margin:0">All check-ins, photos and changes made today will be lost. The 5 sample interviews will be loaded again.</p></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary">Cancel</button>
+      <button class="btn btn-primary">Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" role="status">
+  <div class="toast">Demo data reset</div>
+</div>
+</body>
+</html>

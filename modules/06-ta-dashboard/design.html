@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 06: TA dashboard</title>
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<style>
+  .chip { font: inherit; font-size: var(--fs-sm); padding: 5px 12px; border-radius: var(--radius-pill); border: 1px solid var(--gray-200); background: var(--white); color: var(--text-muted); }
+  .chip.on { background: var(--navy-700); border-color: var(--navy-700); color: var(--white); }
+  .chip b { margin-left: 4px; }
+  .overdue { font-size: var(--fs-xs); color: var(--status-extended-fg); font-weight: var(--fw-semibold); display: block; margin-top: 4px; }
+  .hint { font-size: var(--fs-xs); color: var(--danger-fg); margin-top: 2px; }
+  .log { list-style: none; margin: 0; padding: var(--sp-2) var(--sp-5) var(--sp-4); }
+  .log li { padding: var(--sp-2) 0; border-bottom: 1px solid var(--gray-100); font-size: var(--fs-sm); }
+  .log li:last-child { border-bottom: 0; }
+  .log .t { color: var(--text-muted); width: 72px; display: inline-block; }
+  .log .who { font-weight: var(--fw-semibold); width: 72px; display: inline-block; }
+  .filters { padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">TA</span> Interview Tracker</div>
+    <nav class="nav"><a href="../04-security-dashboard/design.html">Security Dashboard</a><a href="#" class="active" aria-current="page">TA Dashboard</a></nav>
+    <div class="sidebar-footer"><div class="clock">Current time<strong>10:42 AM</strong></div><button class="btn btn-ghost-light">Reset demo data</button></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><h1>TA Dashboard</h1><div class="sub">Tuesday, 15 December 2026</div></div>
+      <button class="btn btn-secondary menu-btn">☰ Menu</button>
+    </header>
+
+    <section class="content">
+      <div class="stats">
+        <div class="card stat"><div class="label">Total Interviews</div><div class="value">5</div></div>
+        <div class="card stat present"><div class="label">Present Interviewers</div><div class="value">4</div></div>
+        <div class="card stat inprogress"><div class="label">In Progress</div><div class="value">1</div></div>
+        <div class="card stat extended"><div class="label">Extended</div><div class="value">1</div></div>
+        <div class="card stat completed"><div class="label">Completed</div><div class="value">2</div></div>
+        <div class="card stat pending"><div class="label">Exit Pending</div><div class="value">1</div><div class="hint">Waiting for Security check-out</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Today's interviews</h2><a href="../07-extend-interview/design.html" class="meta">Extend popup →</a></div>
+        <div class="filters chips">
+          <button class="chip on">All<b>5</b></button><button class="chip">Waiting<b>0</b></button><button class="chip">Present<b>1</b></button><button class="chip">In Progress<b>1</b></button><button class="chip">Extended<b>1</b></button><button class="chip">Completed<b>1</b></button><button class="chip">Exited<b>1</b></button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Interviewer Name</th><th>Candidate Name</th><th>Scheduled Start</th><th>Scheduled End</th><th>Actual Arrival</th><th>Interview Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr style="opacity:.6">
+                <td><div class="person"><span class="avatar">PS</span><div>Priya Sharma<div class="meta">Engineering · Room 4B</div></div></div></td>
+                <td>Arjun Mehta<div class="meta">Senior Backend Engineer</div></td>
+                <td>09:30 AM</td><td>10:30 AM</td><td>09:18 AM</td>
+                <td><span class="badge exited">Exited</span></td>
+                <td><div class="actions"><button class="btn btn-info" disabled>Mark In Progress</button><button class="btn btn-warning" disabled>Extend</button><button class="btn btn-success" disabled>Mark Completed</button></div></td>
+              </tr>
+              <tr>
+                <td><div class="person"><span class="avatar">MD</span><div>Marcus Daniel<div class="meta">Product · Room 2A</div></div></div></td>
+                <td>Sofia Alvarez<div class="meta">Product Manager</div></td>
+                <td>10:30 AM</td>
+                <td><span class="time-old">11:30 AM</span> <span class="time-new" title="Candidate doing a second case study">12:00 PM</span></td>
+                <td>10:21 AM</td>
+                <td><span class="badge extended">Extended</span></td>
+                <td><div class="actions"><button class="btn btn-info" disabled>Mark In Progress</button><button class="btn btn-warning">Extend</button><button class="btn btn-success">Mark Completed</button></div></td>
+              </tr>
+              <tr>
+                <td><div class="person"><span class="avatar">NK</span><div>Neha Kapoor<div class="meta">Finance · Room 3C</div></div></div></td>
+                <td>Daniel Okafor<div class="meta">Financial Analyst</div></td>
+                <td>09:45 AM</td><td>10:30 AM</td><td>09:40 AM</td>
+                <td><span class="badge inprogress">In Progress</span><span class="overdue">Overdue by 12 min</span></td>
+                <td><div class="actions"><button class="btn btn-info" disabled>Mark In Progress</button><button class="btn btn-warning">Extend</button><button class="btn btn-success">Mark Completed</button></div></td>
+              </tr>
+              <tr>
+                <td><div class="person"><span class="avatar">JW</span><div>James Whitfield<div class="meta">Design · Studio 1</div></div></div></td>
+                <td>Aisha Rahman<div class="meta">UX Designer</div></td>
+                <td>02:00 PM</td><td>03:00 PM</td><td>10:35 AM</td>
+                <td><span class="badge present">Present</span></td>
+                <td><div class="actions"><button class="btn btn-info">Mark In Progress</button><button class="btn btn-warning" disabled>Extend</button><button class="btn btn-success" disabled>Mark Completed</button></div></td>
+              </tr>
+              <tr>
+                <td><div class="person"><span class="avatar">AI</span><div>Ananya Iyer<div class="meta">People · Room 1A</div></div></div></td>
+                <td>Rohan Verma<div class="meta">HR Business Partner</div></td>
+                <td>03:30 PM</td><td>04:30 PM</td><td>10:38 AM</td>
+                <td><span class="badge completed">Completed</span></td>
+                <td><div class="actions"><button class="btn btn-info" disabled>Mark In Progress</button><button class="btn btn-warning" disabled>Extend</button><button class="btn btn-success" disabled>Mark Completed</button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="meta">Rows show an example mid-day state, so statuses and times differ from the starting sample data.</p>
+
+      <div class="card">
+        <div class="card-head"><h2>Activity</h2><span class="meta">Last 10</span></div>
+        <ul class="log">
+          <li><span class="t">10:41 AM</span><span class="who">TA</span>Ananya Iyer × Rohan Verma completed</li>
+          <li><span class="t">10:40 AM</span><span class="who">Security</span>Asked to check out Neha Kapoor (In Progress)</li>
+          <li><span class="t">10:38 AM</span><span class="who">TA</span>Marcus Daniel extended to 12:00 PM</li>
+          <li><span class="t">10:35 AM</span><span class="who">Security</span>James Whitfield checked in</li>
+          <li><span class="t">10:35 AM</span><span class="who">Security</span>Priya Sharma checked out</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

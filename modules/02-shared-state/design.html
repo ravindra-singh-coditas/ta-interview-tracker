@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 02: Shared state (status flow)</title>
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<style>
+  body { padding: var(--sp-8); }
+  .wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: var(--sp-6); }
+  .flow { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; padding: var(--sp-6) var(--sp-5); }
+  .step { display: flex; flex-direction: column; align-items: center; gap: var(--sp-1); }
+  .step .who { font-size: var(--fs-xs); color: var(--text-muted); }
+  .arrow { display: flex; flex-direction: column; align-items: center; font-size: var(--fs-xs); color: var(--text-muted); min-width: 80px; }
+  .arrow::after { content: "⟶"; font-size: var(--fs-xl); color: var(--gray-400); }
+  .loop { margin: 0 var(--sp-5) var(--sp-5); padding: var(--sp-4); border: 1px dashed var(--status-extended-fg); border-radius: var(--radius-md); background: var(--status-extended-bg); font-size: var(--fs-sm); }
+  .sync { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--sp-4); align-items: center; padding: var(--sp-5); }
+  .tab { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--sp-4); text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Module 02: Shared state</h1>
+  <p class="muted">The store has no screen of its own. This page shows the status flow and the sync model that both dashboards depend on.</p>
+
+  <div class="card">
+    <div class="card-head"><h2>Interviewer journey (status flow)</h2></div>
+    <div class="flow">
+      <div class="step"><span class="badge scheduled">Scheduled</span><span class="who">sample data</span></div>
+      <div class="arrow">Check In · Security</div>
+      <div class="step"><span class="badge present">Present</span><span class="who">arrivalAt</span></div>
+      <div class="arrow">Mark In Progress · TA</div>
+      <div class="step"><span class="badge inprogress">In Progress</span><span class="who">startedAt</span></div>
+      <div class="arrow">Mark Completed · TA</div>
+      <div class="step"><span class="badge completed">Completed</span><span class="who">completedAt · <b>Exit Pending</b></span></div>
+      <div class="arrow">Check Out · Security</div>
+      <div class="step"><span class="badge exited">Exited</span><span class="who">exitAt</span></div>
+    </div>
+    <div class="loop"><span class="badge extended">Extended</span>&nbsp; From In Progress, or Extended again, TA can <b>Extend</b> to a later end time. From Extended, TA can still <b>Mark Completed</b>.</div>
+    <div class="loop" style="border-color:var(--warning-border);background:var(--warning-bg)"><b>Check Out guard:</b> if Security presses Check Out while the status is Present, In Progress or Extended, a "Contact TA" warning shows and nothing changes.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Sync between two tabs</h2></div>
+    <div class="sync">
+      <div class="tab"><strong>Tab A: Security</strong><div class="meta">checkIn('int-2')</div></div>
+      <div class="muted" style="text-align:center">writes <code>ta-tracker:v1</code><br>⟶<br>browser fires a <code>storage</code> event</div>
+      <div class="tab"><strong>Tab B: TA</strong><div class="meta">store rehydrates · int-2 shows <span class="badge present">Present</span></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>TA counts: worked out from status</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Card</th><th>Counts these statuses</th></tr></thead>
+      <tbody>
+        <tr><td>Total Interviews</td><td>all</td></tr>
+        <tr><td>Present Interviewers</td><td><span class="badge present">Present</span> <span class="badge inprogress">In Progress</span> <span class="badge extended">Extended</span> <span class="badge completed">Completed</span></td></tr>
+        <tr><td>In Progress</td><td><span class="badge inprogress">In Progress</span></td></tr>
+        <tr><td>Extended</td><td><span class="badge extended">Extended</span></td></tr>
+        <tr><td>Completed</td><td><span class="badge completed">Completed</span> <span class="badge exited">Exited</span></td></tr>
+        <tr><td>Exit Pending</td><td><span class="badge completed">Completed</span> (not yet Exited)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+</body>
+</html>

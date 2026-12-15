@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 05: Photo capture</title>
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<style>
+  body { padding: var(--sp-8); }
+  .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--sp-6); max-width: 1500px; margin: 0 auto; }
+  .state h4 { margin: 0 0 var(--sp-2); font-size: var(--fs-sm); color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+  .modal { width: 100%; }
+  .tabs { display: flex; gap: var(--sp-1); background: var(--gray-100); padding: 4px; border-radius: var(--radius-sm); }
+  .tabs span { flex: 1; text-align: center; padding: 6px; border-radius: 4px; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--text-muted); }
+  .tabs span.on { background: var(--white); color: var(--navy-700); box-shadow: var(--shadow-card); }
+  .viewer { aspect-ratio: 4 / 3; border-radius: var(--radius-md); background: var(--navy-900); display: grid; place-items: center; color: #c9d4e5; font-size: var(--fs-sm); position: relative; overflow: hidden; }
+  .viewer.still { background: linear-gradient(160deg, #50607a, #1b3a66); color: var(--white); }
+  .live { position: absolute; top: 10px; left: 10px; background: var(--danger-fg); color: var(--white); font-size: var(--fs-xs); padding: 2px 8px; border-radius: var(--radius-pill); }
+  .drop { border: 2px dashed var(--gray-200); border-radius: var(--radius-md); padding: var(--sp-8) var(--sp-4); text-align: center; color: var(--text-muted); }
+  .x { margin-left: auto; background: none; border: 0; font-size: var(--fs-xl); color: var(--text-muted); }
+  .modal-head { display: flex; align-items: center; }
+</style>
+</head>
+<body>
+<h1 style="text-align:center">Module 05: Photo modal states</h1>
+<p class="muted" style="text-align:center;margin-bottom:var(--sp-8)">Opened from Photo / Retake on a Security dashboard row.</p>
+
+<div class="states">
+  <div class="state">
+    <h4>1 · Camera: live preview</h4>
+    <div class="modal">
+      <div class="modal-head"><h3>Photo: Marcus Daniel</h3><button class="x" aria-label="Close">×</button></div>
+      <div class="modal-body">
+        <div class="tabs"><span class="on">Camera</span><span>Upload</span></div>
+        <div class="viewer"><span class="live">● LIVE</span>Mirrored camera preview</div>
+      </div>
+      <div class="modal-foot"><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Capture</button></div>
+    </div>
+  </div>
+
+  <div class="state">
+    <h4>2 · Camera: captured</h4>
+    <div class="modal">
+      <div class="modal-head"><h3>Photo: Marcus Daniel</h3><button class="x" aria-label="Close">×</button></div>
+      <div class="modal-body">
+        <div class="tabs"><span class="on">Camera</span><span>Upload</span></div>
+        <div class="viewer still">Captured still image</div>
+      </div>
+      <div class="modal-foot"><button class="btn btn-secondary">Retake</button><button class="btn btn-success">Use photo</button></div>
+    </div>
+  </div>
+
+  <div class="state">
+    <h4>3 · Camera blocked: falls back to Upload</h4>
+    <div class="modal">
+      <div class="modal-head"><h3>Photo: Marcus Daniel</h3><button class="x" aria-label="Close">×</button></div>
+      <div class="modal-body">
+        <div class="tabs"><span>Camera</span><span class="on">Upload</span></div>
+        <div class="alert-warning">Camera access was blocked. Allow it in your browser, or use Upload instead.</div>
+        <div class="drop"><strong style="color:var(--navy-700)">Choose an image</strong> or drag it here<div class="meta" style="margin-top:6px">JPEG, PNG, WebP · max 10 MB</div></div>
+      </div>
+      <div class="modal-foot"><button class="btn btn-secondary">Cancel</button><button class="btn btn-success" disabled>Use photo</button></div>
+    </div>
+  </div>
+
+  <div class="state">
+    <h4>4 · Upload: preview + error</h4>
+    <div class="modal">
+      <div class="modal-head"><h3>Photo: Marcus Daniel</h3><button class="x" aria-label="Close">×</button></div>
+      <div class="modal-body">
+        <div class="tabs"><span>Camera</span><span class="on">Upload</span></div>
+        <div class="viewer still">Uploaded image preview</div>
+        <div class="field"><span class="error">Image is too large (max 10 MB)</span></div>
+      </div>
+      <div class="modal-foot"><button class="btn btn-secondary">Choose another</button><button class="btn btn-success">Use photo</button></div>
+    </div>
+  </div>
+
+  <div class="state">
+    <h4>5 · Existing photo</h4>
+    <div class="modal">
+      <div class="modal-head"><h3>Photo: Priya Sharma</h3><button class="x" aria-label="Close">×</button></div>
+      <div class="modal-body">
+        <div class="person"><span class="avatar" style="width:72px;height:72px;font-size:var(--fs-xl);background:linear-gradient(160deg,#50607a,#1b3a66)">📷</span><div>Photo on file<div class="meta">Shown in both dashboards</div></div></div>
+        <div class="tabs"><span class="on">Camera</span><span>Upload</span></div>
+      </div>
+      <div class="modal-foot" style="justify-content:space-between"><button class="btn btn-secondary" style="color:var(--danger-fg)">Remove photo</button><button class="btn btn-primary">Retake</button></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

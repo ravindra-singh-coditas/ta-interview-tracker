@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 01: Setup codebase (architecture)</title>
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<style>
+  body { padding: var(--sp-8); }
+  .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: var(--sp-6); }
+  .layers { display: grid; gap: var(--sp-3); padding: var(--sp-5); }
+  .layer { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--sp-4); display: flex; justify-content: space-between; gap: var(--sp-4); align-items: center; }
+  .layer.ui { background: var(--status-inprogress-bg); }
+  .layer.store { background: var(--status-present-bg); }
+  .layer.storage { background: var(--status-scheduled-bg); }
+  .arrow { text-align: center; color: var(--text-muted); }
+  .tag { font-size: var(--fs-xs); color: var(--text-muted); }
+  pre { margin: 0; padding: var(--sp-5); font-size: var(--fs-sm); background: var(--gray-50); border-radius: 0 0 var(--radius-lg) var(--radius-lg); overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Module 01: Setup codebase</h1>
+  <p class="muted">This module has no screen of its own. This page shows the architecture that every other module plugs into.</p>
+
+  <div class="card">
+    <div class="card-head"><h2>Runtime layers</h2></div>
+    <div class="layers">
+      <div class="layer ui"><div><strong>UI: React components</strong><div class="tag">Shell (03) · Security (04) · Photo (05) · TA (06) · Extend (07)</div></div><span class="tag">read with selectors, write with actions</span></div>
+      <div class="arrow">↕</div>
+      <div class="layer store"><div><strong>Store: Zustand (module 02)</strong><div class="tag">interviews[] · activity[] · actions: checkIn, checkOut, start, extend, complete, setPhoto, reset</div></div><span class="tag">only place status changes</span></div>
+      <div class="arrow">↕</div>
+      <div class="layer storage"><div><strong>localStorage key <code>ta-tracker:v1</code></strong><div class="tag">the <code>storage</code> event syncs other open tabs</div></div><span class="tag">about 5 MB limit</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Folder layout</h2></div>
+<pre>src/
+  main.tsx  App.tsx
+  styles/tokens.css
+  store/            interviews.ts  seed.ts  transitions.ts  selectors.ts
+  components/       Badge  Button  Modal  Toast  StatCard  PersonCell
+  features/
+    shell/          Sidebar  Topbar  Clock  ResetButton
+    security/       SecurityDashboard  CheckOutGuardModal
+    photo/          PhotoModal  compressImage.ts
+    ta/             TaDashboard  StatsRow  ActivityLog
+    extend/         ExtendModal
+  lib/time.ts
+tests/e2e/</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>CI pipeline</h2></div>
+    <div class="row" style="padding:var(--sp-5);display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center">
+      <span class="badge scheduled">lint</span> → <span class="badge inprogress">unit (Vitest)</span> → <span class="badge inprogress">build</span> → <span class="badge inprogress">e2e (Playwright)</span> → <span class="badge present">deploy to Pages (main only)</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

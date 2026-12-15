@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 07: Extend interview popup</title>
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<style>
+  body { padding: var(--sp-8); }
+  .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: var(--sp-6); max-width: 1000px; margin: 0 auto; }
+  .state h4 { margin: 0 0 var(--sp-2); font-size: var(--fs-sm); color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+  .modal { width: 100%; }
+  .chip { font: inherit; font-size: var(--fs-sm); padding: 5px 12px; border-radius: var(--radius-pill); border: 1px solid var(--gray-200); background: var(--white); color: var(--navy-700); font-weight: var(--fw-semibold); }
+  .chip.on { background: var(--status-extended-bg); border-color: var(--status-extended-fg); color: var(--status-extended-fg); }
+  .chip:disabled { opacity: .45; }
+  .preview { background: var(--status-extended-bg); color: var(--status-extended-fg); border-radius: var(--radius-sm); padding: var(--sp-3); font-weight: var(--fw-semibold); font-size: var(--fs-sm); }
+  .field input[aria-invalid="true"] { border-color: var(--danger-fg); }
+  .result { padding: var(--sp-4) var(--sp-5); }
+</style>
+</head>
+<body>
+<h1 style="text-align:center">Module 07: Extend interview popup</h1>
+<p class="muted" style="text-align:center;margin-bottom:var(--sp-8)">Opened from Extend on a TA dashboard row (In Progress or Extended).</p>
+
+<div class="states">
+  <div class="state">
+    <h4>1 · Default (first extension)</h4>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="t1">
+      <div class="modal-head"><h3 id="t1">Extend interview</h3><div class="meta">Priya Sharma × Arjun Mehta · Room 4B</div></div>
+      <div class="modal-body">
+        <div>Current end: <strong>10:30 AM</strong></div>
+        <div class="chips"><button class="chip">+15 min</button><button class="chip on">+30 min</button><button class="chip">+45 min</button><button class="chip">+60 min</button></div>
+        <div class="field"><label for="e1">New end time</label><input id="e1" type="time" value="11:00" step="300"></div>
+        <div class="field"><label for="r1">Reason <span class="muted">(optional)</span></label><input id="r1" maxlength="120" placeholder="e.g. Extra coding round"></div>
+        <div class="preview">New end 11:00 AM · +30 min</div>
+      </div>
+      <div class="modal-foot"><button class="btn btn-secondary">Cancel</button><button class="btn btn-warning">Save extension</button></div>
+    </div>
+  </div>
+
+  <div class="state">
+    <h4>2 · Validation error</h4>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="t2">
+      <div class="modal-head"><h3 id="t2">Extend interview</h3><div class="meta">Priya Sharma × Arjun Mehta · Room 4B</div></div>
+      <div class="modal-body">
+        <div>Current end: <strong>10:30 AM</strong></div>
+        <div class="chips"><button class="chip">+15 min</button><button class="chip">+30 min</button><button class="chip">+45 min</button><button class="chip">+60 min</button></div>
+        <div class="field"><label for="e2">New end time</label><input id="e2" type="time" value="10:15" aria-invalid="true" aria-describedby="err2"><span class="error" id="err2">New end time must be after 10:30 AM</span></div>
+        <div class="field"><label for="r2">Reason <span class="muted">(optional)</span></label><input id="r2" placeholder="e.g. Extra coding round"></div>
+      </div>
+      <div class="modal-foot"><button class="btn btn-secondary">Cancel</button><button class="btn btn-warning" disabled>Save extension</button></div>
+    </div>
+  </div>
+
+  <div class="state">
+    <h4>3 · Already extended (extend again)</h4>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="t3">
+      <div class="modal-head"><h3 id="t3">Extend interview</h3><div class="meta">Marcus Daniel × Sofia Alvarez · Room 2A</div></div>
+      <div class="modal-body">
+        <div>Current end: <strong>12:00 PM</strong> <span class="muted">(originally 11:30 AM)</span></div>
+        <div class="chips"><button class="chip on">+15 min</button><button class="chip">+30 min</button><button class="chip">+45 min</button><button class="chip">+60 min</button></div>
+        <div class="field"><label for="e3">New end time</label><input id="e3" type="time" value="12:15"></div>
+        <div class="field"><label for="r3">Reason <span class="muted">(optional)</span></label><input id="r3" value="Panel wants a follow-up question"></div>
+        <div class="preview">New end 12:15 PM · +15 min</div>
+      </div>
+      <div class="modal-foot"><button class="btn btn-secondary">Cancel</button><button class="btn btn-warning">Save extension</button></div>
+    </div>
+  </div>
+
+  <div class="state">
+    <h4>4 · Result on both dashboards</h4>
+    <div class="card">
+      <div class="result">
+        <div class="meta" style="margin-bottom:6px">TA row: Scheduled End</div>
+        <span class="time-old">10:30 AM</span> <span class="time-new">11:00 AM</span> &nbsp;<span class="badge extended">Extended</span>
+        <div class="meta" style="margin:16px 0 6px">Security row: Scheduled Time</div>
+        09:30 AM – <span class="time-old">10:30 AM</span> <span class="time-new">11:00 AM</span> &nbsp;<span class="badge extended">Extended</span>
+        <div style="margin-top:16px"><span class="toast">Extended to 11:00 AM: Priya Sharma</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

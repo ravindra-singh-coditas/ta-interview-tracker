@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 04: Security dashboard</title>
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<style>
+  /* Review aid: modals open with a link to #id and close with #. No JS. */
+  .overlay { display: none; }
+  .overlay:target { display: grid; }
+  .mini { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: var(--sp-4); }
+  .mini .card { padding: var(--sp-4) var(--sp-5); }
+  .mini .value { font-size: var(--fs-xl); font-weight: var(--fw-bold); }
+  .search { font: inherit; padding: 8px 12px; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); width: 260px; max-width: 100%; }
+  tr.dim td { opacity: .6; }
+  a.btn { text-decoration: none; display: inline-block; }
+  .review { font-size: var(--fs-xs); color: var(--text-muted); }
+  @media (max-width: 800px) { .mini { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">TA</span> Interview Tracker</div>
+    <nav class="nav"><a href="#" class="active" aria-current="page">Security Dashboard</a><a href="../06-ta-dashboard/design.html">TA Dashboard</a></nav>
+    <div class="sidebar-footer"><div class="clock">Current time<strong>10:42 AM</strong></div><button class="btn btn-ghost-light">Reset demo data</button></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><h1>Security Dashboard</h1><div class="sub">Tuesday, 15 December 2026</div></div>
+      <button class="btn btn-secondary menu-btn">☰ Menu</button>
+    </header>
+
+    <section class="content">
+      <div class="mini">
+        <div class="card"><div class="meta">Expected</div><div class="value">2</div></div>
+        <div class="card"><div class="meta">In building</div><div class="value">2</div></div>
+        <div class="card"><div class="meta">Exited</div><div class="value">1</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Today's interviewers</h2>
+          <input class="search" type="search" placeholder="Search interviewer or candidate" aria-label="Search">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Interviewer Name</th><th>Candidate Name</th><th>Scheduled Time</th><th>Arrival Time</th><th>Interview Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr class="dim">
+                <td><div class="person"><span class="avatar">PS</span><div>Priya Sharma<div class="meta">Engineering · Room 4B</div></div></div></td>
+                <td>Arjun Mehta<div class="meta">Senior Backend Engineer</div></td>
+                <td>09:30 AM – 10:30 AM</td>
+                <td>09:18 AM<div class="meta">Exit 10:35 AM</div></td>
+                <td><span class="badge exited">Exited</span></td>
+                <td><div class="actions"><button class="btn btn-success" disabled>Check In</button><button class="btn btn-secondary" disabled>Photo</button><button class="btn btn-primary" disabled>Check Out</button></div></td>
+              </tr>
+              <tr>
+                <td><div class="person"><span class="avatar">MD</span><div>Marcus Daniel<div class="meta">Product · Room 2A</div></div></div></td>
+                <td>Sofia Alvarez<div class="meta">Product Manager</div></td>
+                <td>10:30 AM – <span class="time-old">11:30 AM</span> <span class="time-new">12:00 PM</span></td>
+                <td>10:21 AM</td>
+                <td><span class="badge extended">Extended</span></td>
+                <td><div class="actions"><button class="btn btn-success" disabled>Check In</button><button class="btn btn-secondary">Retake</button><a class="btn btn-primary" href="#guard">Check Out</a></div></td>
+              </tr>
+              <tr>
+                <td><div class="person"><span class="avatar">NK</span><div>Neha Kapoor<div class="meta">Finance · Room 3C</div></div></div></td>
+                <td>Daniel Okafor<div class="meta">Financial Analyst</div></td>
+                <td>11:30 AM – 12:30 PM</td>
+                <td>10:40 AM</td>
+                <td><span class="badge present">Present</span></td>
+                <td><div class="actions"><button class="btn btn-success" disabled>Check In</button><button class="btn btn-secondary">Photo</button><a class="btn btn-primary" href="#guard">Check Out</a></div></td>
+              </tr>
+              <tr>
+                <td><div class="person"><span class="avatar">JW</span><div>James Whitfield<div class="meta">Design · Studio 1</div></div></div></td>
+                <td>Aisha Rahman<div class="meta">UX Designer</div></td>
+                <td>02:00 PM – 03:00 PM</td>
+                <td class="muted">—</td>
+                <td><span class="badge scheduled">Scheduled</span></td>
+                <td><div class="actions"><button class="btn btn-success">Check In</button><button class="btn btn-secondary">Photo</button><button class="btn btn-primary" disabled>Check Out</button></div></td>
+              </tr>
+              <tr>
+                <td><div class="person"><span class="avatar">AI</span><div>Ananya Iyer<div class="meta">People · Room 1A</div></div></div></td>
+                <td>Rohan Verma<div class="meta">HR Business Partner</div></td>
+                <td>03:30 PM – 04:30 PM</td>
+                <td class="muted">—</td>
+                <td><span class="badge scheduled">Scheduled</span></td>
+                <td><div class="actions"><button class="btn btn-success">Check In</button><button class="btn btn-secondary">Photo</button><button class="btn btn-primary" disabled>Check Out</button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="review">Rows show an example mid-day state, so statuses and times differ from the starting sample data.</p>
+      <p class="review">Review aid: the Check Out buttons on the Extended and Present rows open the guard modal. <a href="#confirm">Open the Completed check-out confirm</a>.</p>
+    </section>
+  </main>
+</div>
+
+<!-- Check Out guard (status Present / In Progress / Extended) -->
+<div class="overlay" id="guard">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="g-title">
+    <div class="modal-head"><h3 id="g-title">Interview not completed</h3></div>
+    <div class="modal-body">
+      <div class="alert-warning"><strong>Marcus Daniel</strong> is currently <strong>Extended</strong> with Sofia Alvarez (ends 12:00 PM). Please contact the TA team before checking them out.</div>
+      <div class="muted">TA desk · ext. 4410</div>
+    </div>
+    <div class="modal-foot"><a class="btn btn-secondary" href="#">Notify TA</a><a class="btn btn-primary" href="#">OK</a></div>
+  </div>
+</div>
+
+<!-- Check Out confirm (status Completed) -->
+<div class="overlay" id="confirm">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="c-title">
+    <div class="modal-head"><h3 id="c-title">Check out Priya Sharma?</h3></div>
+    <div class="modal-body"><p style="margin:0">The interview is completed. Exit time will be recorded as <strong>10:42 AM</strong>.</p></div>
+    <div class="modal-foot"><a class="btn btn-secondary" href="#">Cancel</a><a class="btn btn-primary" href="#">Check Out</a></div>
+  </div>
+</div>
+</body>
+</html>
