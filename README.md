@@ -30,6 +30,31 @@ Code (Sonnet 5.5, medium effort) → Review → Deploy
 
 The full process and its rules are in [AIDLC.md](AIDLC.md).
 
+## Order the files are created
+
+Each file is written only after the one before it has been reviewed and approved. Read them in the same order.
+
+| Step | File | What it adds | Built from |
+|---|---|---|---|
+| 1 | [requirement.md](requirement.md) | What to build and why: users, features, statuses, scope, open questions | The original idea / business need |
+| 2 | [AIDLC.md](AIDLC.md) + [CLAUDE.md](CLAUDE.md) | How we work: review gates, context rules, rules for AI agents | requirement.md |
+| 3 | `modules/` folders | Splits the requirements into 7 modules (01–07) | requirement.md |
+| 4 | `modules/NN-*/spec.md` | Exact behaviour, rules and acceptance criteria for each module | requirement.md |
+| 5 | `modules/NN-*/test-cases.md` | Test cases for every acceptance criterion, written before any code | spec.md |
+| 6 | [design-system/](design-system/) (`design-system.md`, `tokens.css`, `layout.html`) | Colours, type, components and the shared page layout | requirement.md (look and feel) |
+| 7 | `modules/NN-*/design.html` | What each module's screen looks like, using the design system | spec.md + design system |
+| 8 | [plan.md](plan.md) | Build phases, dependency order, risks, estimates | All specs, test cases and designs |
+| 9 | [tasks.md](tasks.md) | Small tasks with IDs, each linked to its test cases | plan.md |
+| 10 | `src/` (code) | The app, built one task at a time | tasks.md + the task's module docs |
+
+Within each module, the files go in this order:
+
+```
+spec.md  →  test-cases.md  →  design.html
+```
+
+Modules are specced in number order (01 → 07), because later modules depend on earlier ones (see [plan.md](plan.md)).
+
 ## Where to find things
 
 | File | What it holds |
