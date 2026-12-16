@@ -12,17 +12,19 @@ We follow the AI Development Lifecycle (AIDLC): **review and plan heavily, then 
 requirement.md                         ← BA: what and why
    │
    ▼
-modules/NN-<name>/                     ← one folder per module
-   ├── spec.md          (behaviour, rules, acceptance criteria)
-   ├── test-cases.md    (written before code)
-   └── design.html      (screen built with the design system)
-   │
-   ▼
 design-system/  (tokens.css + layout.html + design-system.md)
    │
    ▼
-plan.md   → build order, phases, dependencies
-tasks.md  → small tasks with IDs, each one testable on its own
+modules/NN-<name>/                     ← one folder per module
+   ├── spec.md          (behaviour, rules, acceptance criteria)
+   ├── test-cases.md    (written before code)
+   ├── design.html      (screen built with the design system)
+   ├── plan.md          (how this module is built: order, files, decisions, risks)
+   └── tasks.md         (this module's tasks, each linked to test cases)
+   │
+   ▼
+plan.md   → overall phases and the order modules are built in
+tasks.md  → approval, journey and deploy tasks + index of module task lists
    │
    ▼
 Code (Sonnet 5.5, medium effort) → Review → Deploy
@@ -37,20 +39,22 @@ Each file is written only after the one before it has been reviewed and approved
 | Step | File | What it adds | Built from |
 |---|---|---|---|
 | 1 | [requirement.md](requirement.md) | What to build and why: users, features, statuses, scope, open questions | The original idea / business need |
-| 2 | [AIDLC.md](AIDLC.md) + [CLAUDE.md](CLAUDE.md) | How we work: review gates, context rules, rules for AI agents | requirement.md |
-| 3 | `modules/` folders | Splits the requirements into 7 modules (01–07) | requirement.md |
-| 4 | `modules/NN-*/spec.md` | Exact behaviour, rules and acceptance criteria for each module | requirement.md |
-| 5 | `modules/NN-*/test-cases.md` | Test cases for every acceptance criterion, written before any code | spec.md |
-| 6 | [design-system/](design-system/) (`design-system.md`, `tokens.css`, `layout.html`) | Colours, type, components and the shared page layout | requirement.md (look and feel) |
-| 7 | `modules/NN-*/design.html` | What each module's screen looks like, using the design system | spec.md + design system |
-| 8 | [plan.md](plan.md) | Build phases, dependency order, risks, estimates | All specs, test cases and designs |
-| 9 | [tasks.md](tasks.md) | Small tasks with IDs, each linked to its test cases | plan.md |
-| 10 | `src/` (code) | The app, built one task at a time | tasks.md + the task's module docs |
+| 2 | [AIDLC.md](AIDLC.md), [CLAUDE.md](CLAUDE.md), [BEST-PRACTICES.md](BEST-PRACTICES.md) | How we work: review gates, context rules, rules for AI agents, best practices | requirement.md |
+| 3 | [design-system/](design-system/) (`design-system.md`, `tokens.css`, `layout.html`) | Colours, type, components and the shared page layout | requirement.md (look and feel) |
+| 4 | `modules/` folders | Splits the requirements into 7 modules (01–07) | requirement.md |
+| 5 | `modules/NN-*/spec.md` | Exact behaviour, rules and acceptance criteria for the module | requirement.md |
+| 6 | `modules/NN-*/test-cases.md` | Test cases for every acceptance criterion, written before any code | spec.md |
+| 7 | `modules/NN-*/design.html` | What the module's screen looks like, using the design system | spec.md + design system |
+| 8 | `modules/NN-*/plan.md` | How the module is built: build order, files, decisions, risks, done-when | spec.md + test-cases.md + design.html |
+| 9 | `modules/NN-*/tasks.md` | The module's tasks with IDs, dependencies, and the test cases each one must pass | the module's plan.md |
+| 10 | [plan.md](plan.md) | Overall phases, the order modules are built in, risks, estimates | Every module's plan.md |
+| 11 | [tasks.md](tasks.md) | Approval tasks (P0), journey/polish (P5), deploy (P6), and an index of module task lists | Every module's tasks.md |
+| 12 | `src/` (code) | The app, built one task at a time | One task from a module's tasks.md + that module's docs |
 
 Within each module, the files go in this order:
 
 ```
-spec.md  →  test-cases.md  →  design.html
+spec.md  →  test-cases.md  →  design.html  →  plan.md  →  tasks.md
 ```
 
 Modules are specced in number order (01 → 07), because later modules depend on earlier ones (see [plan.md](plan.md)).
@@ -63,9 +67,10 @@ Modules are specced in number order (01 → 07), because later modules depend on
 | [AIDLC.md](AIDLC.md) | The process, review gates, context rules for agents |
 | [CLAUDE.md](CLAUDE.md) | Rules for AI agents that work in this repo |
 | [design-system/](design-system/) | Colours, type, components, and the shared page layout |
-| [modules/](modules/) | One folder per module: spec, test cases, design |
-| [plan.md](plan.md) | Build phases and the order modules are built in |
-| [tasks.md](tasks.md) | Task list with IDs, dependencies, and how each is checked |
+| [modules/](modules/) | One folder per module: spec, test cases, design, plan, tasks |
+| [BEST-PRACTICES.md](BEST-PRACTICES.md) | Best practices for each AIDLC step and for working with AI agents |
+| [plan.md](plan.md) | Overall phases and the order modules are built in |
+| [tasks.md](tasks.md) | Cross-module tasks + index of each module's tasks.md |
 
 ## Modules
 

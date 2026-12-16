@@ -1,12 +1,12 @@
 # Rules for AI agents in this repo
 
-This repo follows AIDLC. Read [AIDLC.md](AIDLC.md) once. The rules below are the short version.
+This repo follows AIDLC. Read [AIDLC.md](AIDLC.md) and [BEST-PRACTICES.md](BEST-PRACTICES.md) once. The rules below are the short version.
 
 ## Before writing code
 
-- Work on one task from [tasks.md](tasks.md) at a time, and use its ID (for example `T-04.2`) in the branch name and commit message.
+- Work on one task from a module's `tasks.md` (indexed in [tasks.md](tasks.md)) at a time, and use its ID (for example `T-04.2`) in the branch name and commit message.
 - Check that the task's module docs are `Status: Approved`. If they are not, stop and say so. Do not write code against a draft.
-- Load only: this file, the task's module folder (`spec.md`, `test-cases.md`, `design.html`), `design-system/design-system.md`, `design-system/tokens.css`, and the source files the task names.
+- Load only: this file, the task's module folder (`spec.md`, `test-cases.md`, `design.html`, `plan.md`, `tasks.md`), `design-system/design-system.md`, `design-system/tokens.css`, and the source files the task names.
 
 ## While writing code
 
@@ -18,7 +18,7 @@ This repo follows AIDLC. Read [AIDLC.md](AIDLC.md) once. The rules below are the
 ## When the task is done
 
 - Run the tests and the linter. Report failures as they are; don't hide them.
-- Set the task's status in `tasks.md` to `Done`, along with the PR link.
+- Set the task's status in the module's `tasks.md` to `Done`, along with the PR link.
 - Keep the PR small: one task, or a few closely related tasks in the same module.
 
 ## Stack (fixed in module 01)

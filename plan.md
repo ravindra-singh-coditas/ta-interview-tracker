@@ -1,7 +1,19 @@
 # Plan: TA Interview Tracker
 
 Status: Draft
-Inputs: [requirement.md](requirement.md), every `modules/*/spec.md`, `test-cases.md` and `design.html`, and [design-system/](design-system/)
+Inputs: [requirement.md](requirement.md), [design-system/](design-system/), and every module's `spec.md`, `test-cases.md`, `design.html` and `plan.md`
+
+This is the **overall** plan: phases, the order modules are built in, and cross-module risks. How each module is built (build order, files, decisions) is in that module's own `plan.md`:
+
+| Module | Plan | Tasks |
+|---|---|---|
+| 01 Setup codebase | [plan](modules/01-setup-codebase/plan.md) | [tasks](modules/01-setup-codebase/tasks.md) |
+| 02 Shared state | [plan](modules/02-shared-state/plan.md) | [tasks](modules/02-shared-state/tasks.md) |
+| 03 App shell | [plan](modules/03-app-shell/plan.md) | [tasks](modules/03-app-shell/tasks.md) |
+| 04 Security dashboard | [plan](modules/04-security-dashboard/plan.md) | [tasks](modules/04-security-dashboard/tasks.md) |
+| 05 Photo capture | [plan](modules/05-photo-capture/plan.md) | [tasks](modules/05-photo-capture/tasks.md) |
+| 06 TA dashboard | [plan](modules/06-ta-dashboard/plan.md) | [tasks](modules/06-ta-dashboard/tasks.md) |
+| 07 Extend interview | [plan](modules/07-extend-interview/plan.md) | [tasks](modules/07-extend-interview/tasks.md) |
 
 ## Approach
 
@@ -43,11 +55,11 @@ Once 03 is merged, 04 and 06 can be built in parallel. So can 05 and 07.
 
 ## How we run each task (AIDLC)
 
-1. Pick the next task in `tasks.md` whose dependencies are all Done.
+1. Pick the next task, from a module's `tasks.md` (see the index in [tasks.md](tasks.md)), whose dependencies are all Done.
 2. Start a fresh agent session (Sonnet 5.5, medium effort), loading only the files listed in [CLAUDE.md](CLAUDE.md).
 3. Write the tests for the task's TC IDs first. Then write the code. Then make the tests pass.
 4. Open a PR for that one task. A person reviews it with the unslop checklist in [AIDLC.md](AIDLC.md).
-5. Merge, and mark the task Done in `tasks.md`.
+5. Merge, and mark the task Done in the module's `tasks.md`.
 
 ## Risks
 
@@ -66,4 +78,4 @@ Once 03 is merged, 04 and 06 can be built in parallel. So can 05 and 07.
 - Lint, types and build are clean
 - Matches `design.html`, using tokens only
 - Reviewed with the unslop checklist
-- `tasks.md` updated
+- The module's `tasks.md` updated
