@@ -46,25 +46,26 @@ For a demo app like this one, the closest AWS profiles are **MVP** (full Incepti
 | `best-practices/infrastructure-as-code.md` | Construction · Infrastructure Design; Operation · Environment Provisioning |
 | `AIDLC.md` review gates | Approval gates + plan approval guard |
 | `tasks.md` status column | `aidlc-state.md` |
+| `traceability.md` | `traceability.json` |
+| `docs/adr/` | Domain Design → `decisions.md` |
 | *(nothing yet)* | NFR Requirements (performance, security, reliability, observability per unit) |
-| *(nothing yet)* | Domain Design → `components.md`, `decisions.md` (ADRs) |
-| *(nothing yet)* | `traceability.json` |
+| *(nothing yet)* | Domain Design → `components.md` |
 | *(nothing yet)* | Audit log |
 | *(out of scope for the demo)* | Operation: observability, incident response, performance validation, feedback |
 
-## Ideas worth borrowing (proposed, not yet done)
+## Ideas worth borrowing
 
 These keep our whiteboard structure and add what AWS shows is missing:
 
-| # | Idea | Where it would go | Effort |
-|---|---|---|---|
-| 1 | **A traceability matrix**: every FR → spec AC → TC → task, so gaps show up | `traceability.md` at the root | Small |
-| 2 | **`[Answer]:` tags** for open questions, so answers are recorded in the doc, not in chat | `requirement.md` §9 | Small |
-| 3 | **NFRs per module** (performance, security, accessibility, reliability) | An "NFR" section in each `spec.md` | Medium |
-| 4 | **ADRs** for the main decisions (localStorage, Zustand, hash routing, Pages, photo size) | `docs/adr/` (already described in [documentation.md](../best-practices/documentation.md)) | Small |
-| 5 | **User stories with personas** (Security guard, TA coordinator) | `stories.md`, between the requirements and the modules | Medium |
-| 6 | **Name the profile we follow** ("MVP-like: no Operation phase"), so it's clear what we skip on purpose | `AIDLC.md` | Small |
-| 7 | **Automatic doc checks** (like their "sensors"): every doc has `Status:`, every FR is covered, links work | CI job (T-01.5) | Medium |
+| # | Idea | Where it goes | Effort | Status |
+|---|---|---|---|---|
+| 1 | **A traceability matrix**: every FR → spec AC → TC → task, so gaps show up | `traceability.md` at the root | Small | Done: [traceability.md](../traceability.md) |
+| 2 | **`[Answer]:` tags** for open questions, so answers are recorded in the doc, not in chat | `requirement.md` §9 | Small | Done: `requirement.md` §9 |
+| 3 | **NFRs per module** (performance, security, accessibility, reliability) | An "NFR" section in each `spec.md` | Medium | Not now (skipped by the MVP-like profile) |
+| 4 | **ADRs** for the main decisions (localStorage, Zustand, hash routing, Pages, photo size) | `docs/adr/` (already described in [documentation.md](../best-practices/documentation.md)) | Small | Done: [docs/adr/](adr/README.md) |
+| 5 | **User stories with personas** (Security guard, TA coordinator) | `stories.md`, between the requirements and the modules | Medium | Not now (skipped by the MVP-like profile) |
+| 6 | **Name the profile we follow** ("MVP-like: no Operation phase"), so it's clear what we skip on purpose | `AIDLC.md` | Small | Done: `AIDLC.md` "Profile" |
+| 7 | **Automatic doc checks** (like their "sensors"): every doc has `Status:`, every FR is covered, links work | CI job (T-01.5) | Medium | Planned in T-01.5 |
 
 ## Using the AWS engine directly
 
@@ -72,4 +73,4 @@ It's possible to install `aidlc` and run `/aidlc mvp` in Claude Code for this pr
 - It generates **its own folder layout and file names**, not the `modules/NN/spec.md …` structure our tutor asked for.
 - It adds an engine, hooks and state files to the repo, which is a lot for a 3-day demo.
 
-**Recommendation:** keep this repo's structure, which is the one the tutor asked for, and borrow ideas 1, 2, 4 and 6 now (small effort, clear value). Try the AWS engine separately on a new project to learn it.
+**Decision ([ADR 0001](adr/0001-aidlc-structure.md)):** keep this repo's structure, which is the one the tutor asked for. Ideas 1, 2, 4 and 6 are done; 7 is planned; 3 and 5 are skipped for the demo. Try the AWS engine separately on a new project to learn it.

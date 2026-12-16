@@ -51,6 +51,7 @@ tests/e2e/                 Playwright specs
 - AC-01.5 The CI workflow runs all of the above on every pull request.
 - AC-01.6 `tokens.css` is loaded globally. A test page shows a `.badge.present` with the correct green.
 - AC-01.7 The shared components (`Badge`, `Button`, `Modal`, `Toast`, `StatCard`, `PersonCell`) exist and match `design-system/layout.html`.
+- AC-01.8 CI rejects commit messages that don't follow Conventional Commits, and fails on a committed secret or a high-severity dependency issue.
 
 ## Out of scope
 

@@ -13,11 +13,11 @@ Status values: `Todo` · `In Progress` · `In Review` · `Done` · `Blocked`
 
 | ID | Task | Depends on | Check | Status |
 |---|---|---|---|---|
-| T-00.1 | Answer the open questions Q1–Q6 in requirement.md and update the specs if any answer changes | – | Product owner sign-off | Todo |
+| T-00.1 | Fill in `[Answer]:` for Q1–Q6 in requirement.md §9; update the affected specs and traceability.md if any answer differs from the proposal | – | Product owner sign-off | Todo |
 | T-00.2 | Review and approve requirement.md | T-00.1 | Status: Approved | Todo |
 | T-00.3 | Review and approve the design system + every design.html | T-00.2 | Designer sign-off | Todo |
 | T-00.4 | Review and approve every spec.md + test-cases.md | T-00.2 | Tech lead + QA sign-off | Todo |
-| T-00.5 | Approve the overall plan.md + tasks.md, and every module's plan.md + tasks.md | T-00.3, T-00.4 | Tech lead sign-off | Todo |
+| T-00.5 | Approve the overall plan.md + tasks.md, every module's plan.md + tasks.md, traceability.md, and ADRs 0001–0005 (Proposed → Accepted) | T-00.3, T-00.4 | Tech lead sign-off | Todo |
 
 ## P1–P4: Module tasks
 

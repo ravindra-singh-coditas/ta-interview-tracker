@@ -9,7 +9,7 @@ Plan: [plan.md](plan.md) · Status values: `Todo` · `In Progress` · `In Review
 | T-01.2 | Add Vitest + RTL + Playwright with smoke tests | T-01.1 | TC-01.2, TC-01.3 | Todo |
 | T-01.3 | GitHub Actions CI: lint → typecheck → unit → build → e2e, plus the tokens diff check | T-01.2 | TC-01.5 | Todo |
 | T-01.4 | Import tokens.css; build Badge, Button, Modal, Toast, StatCard, PersonCell | T-01.1 | TC-01.6 to TC-01.10 | Todo |
-| T-01.5 | Repo hygiene: `.nvmrc`, `.gitignore`, commitlint, release-please, Dependabot, `npm audit` + gitleaks in CI | T-01.3 | Bad commit message fails CI; release PR appears after a `feat` merge | Todo |
+| T-01.5 | Repo hygiene: `.nvmrc`, `.gitignore`, commitlint, release-please, Dependabot, `npm audit` + gitleaks in CI | T-01.3 | TC-01.11, TC-01.12; a release PR appears after a `feat` merge | Todo |
 
 ## Task details
 

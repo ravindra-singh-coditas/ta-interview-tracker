@@ -49,7 +49,9 @@ Each file is written only after the one before it has been reviewed and approved
 | 9 | `modules/NN-*/tasks.md` | The module's tasks with IDs, dependencies, and the test cases each one must pass | the module's plan.md |
 | 10 | [plan.md](plan.md) | Overall phases, the order modules are built in, risks, estimates | Every module's plan.md |
 | 11 | [tasks.md](tasks.md) | Approval tasks (P0), journey/polish (P5), deploy (P6), and an index of module task lists | Every module's tasks.md |
-| 12 | `src/` (code) | The app, built one task at a time | One task from a module's tasks.md + that module's docs |
+| 12 | [traceability.md](traceability.md) | Links each requirement → AC → test case → task; shows gaps | Every spec, test-cases and tasks file |
+| 13 | [docs/adr/](docs/adr/README.md) | Why each big decision was made (storage, stack, hosting, photos, process) | Specs and plans |
+| 14 | `src/` (code) | The app, built one task at a time | One task from a module's tasks.md + that module's docs |
 
 Within each module, the files go in this order:
 
@@ -78,6 +80,8 @@ Modules are specced in number order (01 → 07), because later modules depend on
 | [docs/aidlc-comparison.md](docs/aidlc-comparison.md) | How this repo's AIDLC compares with AWS AI-DLC Workflows |
 | [plan.md](plan.md) | Overall phases and the order modules are built in |
 | [tasks.md](tasks.md) | Cross-module tasks + index of each module's tasks.md |
+| [traceability.md](traceability.md) | Requirement → acceptance criterion → test case → task matrix |
+| [docs/adr/](docs/adr/README.md) | Architecture Decision Records |
 
 ## Modules
 

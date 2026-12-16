@@ -49,3 +49,4 @@ Modal title: "Photo: {Interviewer name}". It has two tabs:
 - AC-05.3 Uploaded and captured images are saved at 320 px or less and under 60 KB.
 - AC-05.4 The camera light turns off when the modal closes.
 - AC-05.5 The photo shows in both dashboards, survives a reload, and syncs to other tabs.
+- AC-05.6 A photo can be removed, and photos can't be added or changed once the status is Exited.

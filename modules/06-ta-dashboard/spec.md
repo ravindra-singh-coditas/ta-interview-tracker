@@ -57,3 +57,4 @@ A Check In or Check Out in the Security tab updates the cards, chips, table and 
 - AC-06.6 The filter chips filter the table, and their counts match.
 - AC-06.7 The activity log shows actions from both dashboards, newest first.
 - AC-06.8 Cards wrap 6 → 3 → 2 per row at the design-system breakpoints.
+- AC-06.9 An In Progress interview past its end time shows "Overdue by N min"; an extended one within its new end doesn't.

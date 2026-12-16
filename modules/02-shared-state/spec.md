@@ -116,3 +116,5 @@ The activity log starts with one entry: "Priya Sharma checked in" at 09:18, by S
 - AC-02.5 A change in tab A appears in tab B within 1 second, with no reload.
 - AC-02.6 `reset()` restores the 5 sample records with today's times and clears photos.
 - AC-02.7 Corrupt, missing, old-version, or yesterday's data falls back to the sample data without an error.
+- AC-02.8 If storage is full, the state in memory still updates, a toast explains it, and the app doesn't crash.
+- AC-02.9 The activity log keeps the newest 50 entries, newest first.

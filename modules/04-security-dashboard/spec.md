@@ -58,3 +58,5 @@ The table reads from the store, so a TA action in another tab (start, extend, co
 - AC-04.5 Extended rows show the revised end time in orange.
 - AC-04.6 Buttons are enabled or disabled exactly as in the table above.
 - AC-04.7 On a 375 px screen the table scrolls sideways and the buttons wrap. Nothing is cut off.
+- AC-04.8 Search filters by interviewer or candidate name; no match shows the empty-state row.
+- AC-04.9 Every action works with the keyboard alone.

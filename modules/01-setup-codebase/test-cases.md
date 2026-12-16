@@ -14,3 +14,5 @@ Status: Draft
 | TC-01.8 | Modal basics | Open a `Modal`; press Esc; click the overlay | Closes both times; focus goes back to the button that opened it | Unit |
 | TC-01.9 | PersonCell fallback | Render with no photo, name "Priya Sharma" | Shows initials "PS" | Unit |
 | TC-01.10 | PersonCell photo | Render with a photo data URL | Shows an `<img>` with alt text "Photo of Priya Sharma" | Unit |
+| TC-01.11 | Commit format | Open a PR with a commit message "update stuff" | The commitlint check fails | CI |
+| TC-01.12 | Secret scan | Open a PR that adds a fake AWS-style key to a file | The gitleaks check fails | CI |

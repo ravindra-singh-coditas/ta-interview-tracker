@@ -93,11 +93,34 @@ A presenter can show the full journey for one interviewer in under 3 minutes, wi
 
 ## 9. Open questions (answer before specs are approved)
 
-| # | Question | Proposed answer |
-|---|---|---|
-| Q1 | Should Check Out also be blocked, with the same warning, when the status is **Present** (arrived, interview not started)? | Yes. Show the same "contact TA" warning. |
-| Q2 | Can an interview be extended more than once? | Yes. Each extension must end later than the current end time. |
-| Q3 | Can TA mark an interview In Progress before Security checks the interviewer in? | No. The interviewer must be Present first. |
-| Q4 | Does Security need to see the new end time after an extension? | Yes. Show it next to the scheduled time. |
-| Q5 | Should we keep an activity log of who did what? | Yes, a simple log on the TA dashboard. It is nice to have, not required. |
-| Q6 | Is a photo required before check-in? | No. It is optional and can be added at any time. |
+How to answer: the product owner writes the decision after `[Answer]:`, with their name and the date. Leave the proposed answer as it is, so the history stays visible. If an answer differs from the proposal, update the specs listed under "Affects" in the same PR, and update [traceability.md](traceability.md).
+
+### Q1. Should Check Out also be blocked, with the same warning, when the status is **Present** (arrived, interview not started)?
+- Proposed: Yes. Show the same "contact TA" warning.
+- Affects: spec 02 (`canCheckOut`), spec 04
+- [Answer]:
+
+### Q2. Can an interview be extended more than once?
+- Proposed: Yes. Each extension must end later than the current end time.
+- Affects: spec 02 (`extend`), spec 07
+- [Answer]:
+
+### Q3. Can TA mark an interview In Progress before Security checks the interviewer in?
+- Proposed: No. The interviewer must be Present first.
+- Affects: spec 02 (`start`), spec 06
+- [Answer]:
+
+### Q4. Does Security need to see the new end time after an extension?
+- Proposed: Yes. Show it next to the scheduled time.
+- Affects: spec 04
+- [Answer]:
+
+### Q5. Should we keep an activity log of who did what?
+- Proposed: Yes, a simple log on the TA dashboard. It is nice to have, not required.
+- Affects: spec 02 (activity), spec 06
+- [Answer]:
+
+### Q6. Is a photo required before check-in?
+- Proposed: No. It is optional and can be added at any time.
+- Affects: spec 05
+- [Answer]:

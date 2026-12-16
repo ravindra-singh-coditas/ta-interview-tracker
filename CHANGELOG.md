@@ -13,3 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - CONTRIBUTING, SECURITY and a pull request template.
 - MIT LICENSE and CODEOWNERS.
 - Comparison with AWS AI-DLC Workflows.
+- Traceability matrix (requirement → AC → test case → task). It found 15 test cases with no acceptance criterion (9 ACs added to cover them) and a task with no AC (AC-01.8 added).
+- `[Answer]:` tags for the open questions in requirement.md.
+- ADRs 0001–0005: AIDLC structure, localStorage, frontend stack, hash routing on GitHub Pages, photo compression.
+- AIDLC profile (MVP-like) in AIDLC.md.

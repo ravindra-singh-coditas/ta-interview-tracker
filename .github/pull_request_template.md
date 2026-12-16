@@ -25,6 +25,7 @@
 - [ ] No secrets, tokens or real personal data
 - [ ] Keyboard and screen reader basics checked (for UI changes)
 - [ ] Task status updated in the module's `tasks.md`
+- [ ] `traceability.md` updated if a requirement, AC, TC or task changed
 
 ## Not done / follow-ups
 

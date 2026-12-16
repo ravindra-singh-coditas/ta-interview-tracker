@@ -47,7 +47,7 @@ Keep all state in localStorage; sync tabs with the storage event.
 
 ADRs are never edited after they're accepted. If the decision changes, write a new ADR that **supersedes** the old one.
 
-Decisions to record as ADRs for this project: localStorage instead of a backend, Zustand, hash routing, GitHub Pages, and compressing photos to 320 px.
+This project's ADRs are in [docs/adr/](../docs/adr/README.md): the AIDLC structure, localStorage, the frontend stack, hash routing on GitHub Pages, and photo compression.
 
 ## Writing style
 

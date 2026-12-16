@@ -20,6 +20,8 @@ This repo follows AIDLC. Read [AIDLC.md](AIDLC.md) and [BEST-PRACTICES.md](BEST-
 - Run the tests and the linter. Report failures as they are; don't hide them.
 - Set the task's status in the module's `tasks.md` to `Done`, along with the PR link.
 - Keep the PR small: one task, or a few closely related tasks in the same module.
+- If you changed a requirement, AC, TC or task, update `traceability.md` too.
+- If you made a decision that's hard to undo, propose an ADR in `docs/adr/` instead of just doing it.
 
 ## Stack (fixed in module 01)
 

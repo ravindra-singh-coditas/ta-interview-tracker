@@ -44,3 +44,4 @@ The frame around both dashboards: sidebar navigation, top bar, live clock, the R
 - AC-03.4 Reset asks for confirmation, then restores the sample data in every open tab.
 - AC-03.5 At ≤ 800 px the sidebar is hidden and opens from the Menu button.
 - AC-03.6 The layout matches `design-system/layout.html` at 1440, 1024, 768 and 375 px.
+- AC-03.7 Toasts hide after 3 s, and at most 3 are shown at once.

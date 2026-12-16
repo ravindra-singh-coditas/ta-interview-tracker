@@ -51,3 +51,5 @@ Opened by **Extend** on a TA row (enabled only for InProgress and Extended).
 - AC-07.4 Saving sets Extended plus the revised end, and both dashboards update at once.
 - AC-07.5 An Extended interview can be extended again (Q2).
 - AC-07.6 Cancel or Esc changes nothing.
+- AC-07.7 Enter saves when the input is valid; errors are linked to the field for screen readers.
+- AC-07.8 The reason is limited to 120 characters.

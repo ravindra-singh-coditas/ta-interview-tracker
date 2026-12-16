@@ -4,6 +4,20 @@ AIDLC (AI Development Lifecycle) puts most of the effort into requirements, revi
 
 For how this compares with the AWS AI-DLC engine, and the ideas worth borrowing from it, see [docs/aidlc-comparison.md](docs/aidlc-comparison.md).
 
+## Profile: MVP-like
+
+This project follows an **MVP-like** profile (the name AWS AI-DLC uses for the same amount of ceremony). See [ADR 0001](docs/adr/0001-aidlc-structure.md).
+
+| Included | Skipped on purpose (demo, no real users or data) |
+|---|---|
+| Requirements, open questions with `[Answer]:` tags | Market research, feasibility study |
+| Modules (units of work), each with spec, test cases, design, plan and tasks | Separate per-module NFR documents (NFRs stay in `requirement.md` §6) |
+| Design system and screen designs | User stories with personas (users are described in `requirement.md` §3) |
+| Traceability ([traceability.md](traceability.md)) and decisions ([docs/adr/](docs/adr/README.md)) | Operation phase: observability, incident response, performance validation |
+| Build and test, CI, deploy to GitHub Pages | Formal compliance evidence |
+
+If the app moves towards production, add the skipped items back, starting with per-module NFRs and the Operation phase.
+
 ## The steps
 
 | # | Step | Output | Who writes it | Who approves it |
@@ -31,6 +45,7 @@ Status: Draft | In Review | Approved
 - A step can start only once everything it depends on is **Approved**.
 - Code for a task starts only once that module's `spec.md`, `test-cases.md`, `design.html`, `plan.md` and `tasks.md`, plus the overall `plan.md`, are all Approved.
 - If code shows that a spec is wrong, fix the spec first, get it approved again, then change the code. The documents stay the source of truth.
+- Any change to a requirement, acceptance criterion, test case or task updates [traceability.md](traceability.md) in the same PR.
 
 ## Keeping the agent's context small
 
