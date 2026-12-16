@@ -2,6 +2,8 @@
 
 AIDLC (AI Development Lifecycle) puts most of the effort into requirements, review and planning, so that the code step is short and predictable. AI agents write most of the documents and the code. People review every step.
 
+For how this compares with the AWS AI-DLC engine, and the ideas worth borrowing from it, see [docs/aidlc-comparison.md](docs/aidlc-comparison.md).
+
 ## The steps
 
 | # | Step | Output | Who writes it | Who approves it |

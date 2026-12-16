@@ -1,0 +1,29 @@
+# Code owners: GitHub asks these people to review PRs that touch matching paths.
+# The last matching pattern wins. Add team members next to the owner as the team grows.
+# Takes effect once branch protection requires code owner review (T-09.3).
+
+# Default: everything
+*                               @ravindra-singh-coditas
+
+# Requirements and process: product owner / BA sign-off
+/requirement.md                 @ravindra-singh-coditas
+/AIDLC.md                       @ravindra-singh-coditas
+/CLAUDE.md                      @ravindra-singh-coditas
+
+# Specs, test cases, plans, tasks: tech lead + QA
+/modules/                       @ravindra-singh-coditas
+/plan.md                        @ravindra-singh-coditas
+/tasks.md                       @ravindra-singh-coditas
+
+# Design system and screen designs: designer
+/design-system/                 @ravindra-singh-coditas
+/modules/*/design.html          @ravindra-singh-coditas
+
+# Business rules (status state machine): most sensitive code
+/src/store/                     @ravindra-singh-coditas
+
+# CI/CD, infrastructure, security, releases
+/.github/                       @ravindra-singh-coditas
+/infra/                         @ravindra-singh-coditas
+/SECURITY.md                    @ravindra-singh-coditas
+/best-practices/                @ravindra-singh-coditas

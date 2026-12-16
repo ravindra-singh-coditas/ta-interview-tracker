@@ -11,3 +11,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Overall plan and task index.
 - Best-practice guides: git workflow, code style, unit testing, Playwright E2E, CI/CD, infrastructure as code, versioning, security, accessibility, documentation.
 - CONTRIBUTING, SECURITY and a pull request template.
+- MIT LICENSE and CODEOWNERS.
+- Comparison with AWS AI-DLC Workflows.

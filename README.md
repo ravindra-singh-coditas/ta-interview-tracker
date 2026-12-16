@@ -73,6 +73,9 @@ Modules are specced in number order (01 → 07), because later modules depend on
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to set up, pick a task, and open a PR |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each version (Semantic Versioning) |
 | [SECURITY.md](SECURITY.md) | How to report a vulnerability |
+| [LICENSE](LICENSE) | MIT licence |
+| [.github/CODEOWNERS](.github/CODEOWNERS) | Who must review changes to each part of the repo |
+| [docs/aidlc-comparison.md](docs/aidlc-comparison.md) | How this repo's AIDLC compares with AWS AI-DLC Workflows |
 | [plan.md](plan.md) | Overall phases and the order modules are built in |
 | [tasks.md](tasks.md) | Cross-module tasks + index of each module's tasks.md |
 

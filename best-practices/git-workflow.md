@@ -61,6 +61,7 @@ Set through [Terraform](infrastructure-as-code.md), not by hand:
 - Require a PR with at least 1 approval
 - Require the CI checks to pass: `lint`, `typecheck`, `unit`, `build`, `e2e`
 - Require the branch to be up to date before merging
+- Require review from code owners ([CODEOWNERS](../.github/CODEOWNERS))
 - Require linear history (squash only)
 - No force pushes; no deletions
 

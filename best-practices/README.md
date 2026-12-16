@@ -25,6 +25,8 @@ Status: Draft
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | How to set up, pick a task, and open a PR |
 | [CHANGELOG.md](../CHANGELOG.md) | What changed in each version (SemVer) |
 | [SECURITY.md](../SECURITY.md) | How to report a vulnerability |
+| [LICENSE](../LICENSE) | MIT licence |
+| [.github/CODEOWNERS](../.github/CODEOWNERS) | Required reviewers per path |
 | [CLAUDE.md](../CLAUDE.md) | Rules for AI agents |
 | [.github/pull_request_template.md](../.github/pull_request_template.md) | Checklist every PR fills in |
 
