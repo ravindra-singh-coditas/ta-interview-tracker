@@ -23,7 +23,7 @@ Status values: `Todo` · `In Progress` · `In Review` · `Done` · `Blocked`
 
 | Phase | Module | Task list | Task IDs | Count |
 |---|---|---|---|---|
-| P1 | 01 Setup codebase | [modules/01-setup-codebase/tasks.md](modules/01-setup-codebase/tasks.md) | T-01.1 to T-01.4 | 4 |
+| P1 | 01 Setup codebase | [modules/01-setup-codebase/tasks.md](modules/01-setup-codebase/tasks.md) | T-01.1 to T-01.5 | 5 |
 | P1 | 02 Shared state | [modules/02-shared-state/tasks.md](modules/02-shared-state/tasks.md) | T-02.1 to T-02.6 | 6 |
 | P2 | 03 App shell | [modules/03-app-shell/tasks.md](modules/03-app-shell/tasks.md) | T-03.1 to T-03.5 | 5 |
 | P3 | 04 Security dashboard | [modules/04-security-dashboard/tasks.md](modules/04-security-dashboard/tasks.md) | T-04.1 to T-04.4 | 4 |
@@ -48,3 +48,5 @@ In P3, modules 04 and 06 can be built at the same time. So can 05 and 07 in P4.
 |---|---|---|---|---|
 | T-09.1 | GitHub Pages deploy workflow from `main` | T-08.4 | Live https URL | Todo |
 | T-09.2 | Demo rehearsal: 3-minute journey on the live URL, laptop + phone | T-09.1 | Requirement §8 done in under 3 min | Todo |
+| T-09.3 | Terraform in `infra/`: import the repo; branch protection, Pages, `production` environment, labels | T-09.1 | `terraform plan` shows no drift; a direct push to `main` is rejected | Todo |
+| T-09.4 | Release `v1.0.0`: merge the release-please PR; tag + GitHub Release + CHANGELOG | T-09.2 | Tag `v1.0.0` exists; the version shows in the app | Todo |

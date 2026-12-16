@@ -4,6 +4,21 @@ Status: Draft
 
 Best practices for each step of AIDLC, and for working with AI agents. [AIDLC.md](AIDLC.md) says **what** the steps are. This file says **how to do each one well**.
 
+Engineering topics each have their own guide in [best-practices/](best-practices/README.md):
+
+| Guide | Topic |
+|---|---|
+| [git-workflow.md](best-practices/git-workflow.md) | Branches, Conventional Commits, PRs, branch protection |
+| [code-style.md](best-practices/code-style.md) | TypeScript and React rules |
+| [testing-unit.md](best-practices/testing-unit.md) | Vitest + React Testing Library |
+| [testing-e2e-playwright.md](best-practices/testing-e2e-playwright.md) | Playwright: two-tab sync, fake camera, visual tests |
+| [devops-ci-cd.md](best-practices/devops-ci-cd.md) | GitHub Actions, environments, deploy, rollback |
+| [infrastructure-as-code.md](best-practices/infrastructure-as-code.md) | Terraform for repo settings, branch protection, Pages |
+| [versioning-and-releases.md](best-practices/versioning-and-releases.md) | Semantic Versioning, CHANGELOG, tags, release-please |
+| [security.md](best-practices/security.md) | Secrets, dependencies, browser security, personal data |
+| [accessibility.md](best-practices/accessibility.md) | WCAG 2.2 AA, keyboard, modals, testing |
+| [documentation.md](best-practices/documentation.md) | Docs as code, ADRs, writing style |
+
 ---
 
 ## 1. Requirements (`requirement.md`)
@@ -99,8 +114,10 @@ Best practices for each step of AIDLC, and for working with AI agents. [AIDLC.md
 
 ## 10. Git and pull requests
 
-- **Branch per task**: `t-04.3-checkout-guard`.
-- **Commit messages**: `T-04.3: add check-out guard modal`. Say what changed and why, not "fix" or "update".
+Full rules: [best-practices/git-workflow.md](best-practices/git-workflow.md).
+
+- **Branch per task**: `feat/t-04.3-checkout-guard`.
+- **Commit messages**: Conventional Commits with the task ID, for example `feat(security): add check-out guard modal (T-04.3)`. The type drives the [semantic version](best-practices/versioning-and-releases.md).
 - **Small PRs** (one task). Big PRs get skimmed, not reviewed.
 - **PR description**: the task ID, the TC IDs covered, screenshots for UI changes, and anything not done.
 - **CI must be green** before review. No merging with failing tests.

@@ -39,7 +39,7 @@ Each file is written only after the one before it has been reviewed and approved
 | Step | File | What it adds | Built from |
 |---|---|---|---|
 | 1 | [requirement.md](requirement.md) | What to build and why: users, features, statuses, scope, open questions | The original idea / business need |
-| 2 | [AIDLC.md](AIDLC.md), [CLAUDE.md](CLAUDE.md), [BEST-PRACTICES.md](BEST-PRACTICES.md) | How we work: review gates, context rules, rules for AI agents, best practices | requirement.md |
+| 2 | [AIDLC.md](AIDLC.md), [CLAUDE.md](CLAUDE.md), [BEST-PRACTICES.md](BEST-PRACTICES.md), [best-practices/](best-practices/README.md), [CONTRIBUTING.md](CONTRIBUTING.md) | How we work: review gates, context rules, rules for AI agents, engineering best practices | requirement.md |
 | 3 | [design-system/](design-system/) (`design-system.md`, `tokens.css`, `layout.html`) | Colours, type, components and the shared page layout | requirement.md (look and feel) |
 | 4 | `modules/` folders | Splits the requirements into 7 modules (01–07) | requirement.md |
 | 5 | `modules/NN-*/spec.md` | Exact behaviour, rules and acceptance criteria for the module | requirement.md |
@@ -69,6 +69,10 @@ Modules are specced in number order (01 → 07), because later modules depend on
 | [design-system/](design-system/) | Colours, type, components, and the shared page layout |
 | [modules/](modules/) | One folder per module: spec, test cases, design, plan, tasks |
 | [BEST-PRACTICES.md](BEST-PRACTICES.md) | Best practices for each AIDLC step and for working with AI agents |
+| [best-practices/](best-practices/README.md) | One guide per topic: git, code style, unit tests, Playwright, CI/CD, IaC, versioning, security, accessibility, docs |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to set up, pick a task, and open a PR |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each version (Semantic Versioning) |
+| [SECURITY.md](SECURITY.md) | How to report a vulnerability |
 | [plan.md](plan.md) | Overall phases and the order modules are built in |
 | [tasks.md](tasks.md) | Cross-module tasks + index of each module's tasks.md |
 
